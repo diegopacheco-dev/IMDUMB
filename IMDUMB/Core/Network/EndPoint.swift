@@ -11,7 +11,7 @@ import Alamofire
 enum Endpoint {
 
     case genres
-    case moviesByGenre(String)
+    case moviesByGenre(Int)
     case movieDetail(String)
 
     var path: String {
