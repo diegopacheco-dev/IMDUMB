@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		77AC3AB02FBA535300552707 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = 77AC3AAF2FBA535300552707 /* Alamofire */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		77AC3A6F2FB8288400552707 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -65,6 +69,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				77AC3AB02FBA535300552707 /* Alamofire in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -91,6 +96,7 @@
 				77AC3A5A2FB8288200552707 /* IMDUMB */,
 				77AC3A712FB8288400552707 /* IMDUMBTests */,
 				77AC3A7B2FB8288400552707 /* IMDUMBUITests */,
+				77AC3AAE2FBA535300552707 /* Frameworks */,
 				77AC3A592FB8288200552707 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -103,6 +109,13 @@
 				77AC3A782FB8288400552707 /* IMDUMBUITests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		77AC3AAE2FBA535300552707 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -125,6 +138,7 @@
 			);
 			name = IMDUMB;
 			packageProductDependencies = (
+				77AC3AAF2FBA535300552707 /* Alamofire */,
 			);
 			productName = IMDUMB;
 			productReference = 77AC3A582FB8288200552707 /* IMDUMB.app */;
@@ -208,6 +222,9 @@
 			);
 			mainGroup = 77AC3A4F2FB8288200552707;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				77AC3AA12FB964FD00552707 /* XCRemoteSwiftPackageReference "Alamofire" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 77AC3A592FB8288200552707 /* Products */;
 			projectDirPath = "";
@@ -591,6 +608,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		77AC3AA12FB964FD00552707 /* XCRemoteSwiftPackageReference "Alamofire" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Alamofire/Alamofire";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.12.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		77AC3AAF2FBA535300552707 /* Alamofire */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 77AC3AA12FB964FD00552707 /* XCRemoteSwiftPackageReference "Alamofire" */;
+			productName = Alamofire;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 77AC3A502FB8288200552707 /* Project object */;
 }
