@@ -24,33 +24,49 @@ Aplicación iOS de películas desarrollada con UIKit utilizando arquitectura MVP
 
 ## Home Screen
 
-![Home](screenshots/HomeApp.png)
-![Home](screenshots/HomeAppDarkMode.png)
-
+<img
+    src="screenshots/HomeApp.png"
+    width="300"
+/>
+<img
+    src="screenshots/HomeAppDarkMode.png"
+    width="300"
+/>
 ---
 
 ## Detail Screen
 
-![Detail](screenshots/Detail.png)
+<img
+    src="screenshots/Detail.png"
+    width="300"
+/>
 
 ---
 
 ## Feature Flag - Ratings Enabled
 
-![Ratings Enabled](screenshots/HomeAppDarkMode.png)
+<img
+    src="screenshots/HomeAppDarkMode.png"
+    width="300"
+/>
 
 ---
 
 ## Feature Flag - Ratings Disabled
 
-![Ratings Disabled](screenshots/RatingsDisabledDarkMode.png)
+<img
+    src="screenshots/RatingsDisabledDarkMode.png"
+    width="300"
+/>
 
 ---
 
 ## Arquitectura del proyecto
 
-
-![Architecture](screenshots/architecture.png)
+<img
+    src="screenshots/architecture.png"
+    width="500"
+/>
 
 ---
 
@@ -92,7 +108,7 @@ Core
 ## Clonar repositorio
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/diegopacheco-dev/IMDUMB.git
 ```
 
 ---
