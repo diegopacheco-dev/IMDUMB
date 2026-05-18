@@ -41,7 +41,7 @@
 		77AC3A802FB8288400552707 /* Exceptions for "IMDUMB" folder in "IMDUMB" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				Base/Info.plist,
+				Info.plist,
 			);
 			target = 77AC3A572FB8288200552707 /* IMDUMB */;
 		};

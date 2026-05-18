@@ -4,6 +4,17 @@ Aplicación iOS de películas desarrollada con UIKit utilizando arquitectura MVP
 
 ---
 
+# Demo
+
+<p align="center">
+  <img
+    src="screenshots/demo.gif"
+    width="300"
+  />
+</p>
+
+---
+
 # Funcionalidades
 
 - Splash screen con carga de Firebase Remote Config
@@ -17,6 +28,8 @@ Aplicación iOS de películas desarrollada con UIKit utilizando arquitectura MVP
 - Configuración de ambientes mediante xcconfig
 - Navegación modular usando Routers
 - Caché local en memoria para películas
+- Soporte para Dark Mode
+- Consumo asíncrono utilizando Swift Concurrency
 
 ---
 
@@ -24,49 +37,81 @@ Aplicación iOS de películas desarrollada con UIKit utilizando arquitectura MVP
 
 ## Home Screen
 
-<img
-    src="screenshots/HomeApp.png"
-    width="300"
-/>
-<img
-    src="screenshots/HomeAppDarkMode.png"
-    width="300"
-/>
+<p align="center">
+  <strong>Light Mode</strong>
+</p>
+
+<p align="center">
+  <img
+      src="screenshots/HomeApp.png"
+      width="280"
+  />
+</p>
+
+<br>
+
+<p align="center">
+  <strong>Dark Mode</strong>
+</p>
+
+<p align="center">
+  <img
+      src="screenshots/HomeAppDarkMode.png"
+      width="280"
+  />
+</p>
+
 ---
 
 ## Detail Screen
 
-<img
-    src="screenshots/Detail.png"
-    width="300"
-/>
+<p align="center">
+  <img
+      src="screenshots/Detail.png"
+      width="280"
+  />
+</p>
 
 ---
 
 ## Feature Flag - Ratings Enabled
 
-<img
-    src="screenshots/HomeAppDarkMode.png"
-    width="300"
-/>
+<p align="center">
+  <strong>Dark Mode</strong>
+</p>
+
+<p align="center">
+  <img
+      src="screenshots/HomeAppDarkMode.png"
+      width="280"
+  />
+</p>
 
 ---
 
 ## Feature Flag - Ratings Disabled
 
-<img
-    src="screenshots/RatingsDisabledDarkMode.png"
-    width="300"
-/>
+<p align="center">
+  <strong>Dark Mode</strong>
+</p>
+
+<p align="center">
+  <img
+      src="screenshots/RatingsDisabledDarkMode.png"
+      width="280"
+  />
+</p>
 
 ---
 
 ## Arquitectura del proyecto
 
-<img
-    src="screenshots/architecture.png"
-    width="500"
-/>
+<p align="center">
+  <img
+      src="screenshots/architecture.png"
+      width="700"
+  />
+</p>
 
 ---
 
@@ -129,6 +174,18 @@ Abrir IMDUMB.xcodeproj
 
 ---
 
+# Configuración Firebase
+
+Agregar el archivo:
+
+```text
+GoogleService-Info.plist
+```
+
+en la raíz del proyecto y habilitar el target membership.
+
+---
+
 # Ejecutar proyecto
 
 ```text
@@ -146,6 +203,24 @@ Endpoints utilizados:
 ```text
 /genre/movie/list
 /discover/movie
+```
+
+---
+
+# Configuración de ambientes
+
+El proyecto soporta configuración de ambientes utilizando:
+
+```text
+xcconfig
+Schemes
+```
+
+Ejemplo:
+
+```text
+DEV
+PROD
 ```
 
 ---
