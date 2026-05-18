@@ -32,9 +32,10 @@ class GenreCollectionViewCell: UICollectionViewCell {
         tableView.register(UINib(nibName: "MovieTableViewCell", bundle: nil), forCellReuseIdentifier: "MovieTableViewCell")
         tableView.dataSource = self
         tableView.delegate = self
-        tableView.separatorStyle = .none
+        tableView.separatorColor = .separatorDarkMode
         contentView.layer.cornerRadius = 16
         contentView.layer.masksToBounds = true
+        contentView.backgroundColor = .backgroundDarkMode
     }
     
     func configure(

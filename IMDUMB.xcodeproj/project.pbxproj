@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		776B8F9C2FBB91F200B15807 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 776B8F9B2FBB91F200B15807 /* README.md */; };
 		77AC3AB02FBA535300552707 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = 77AC3AAF2FBA535300552707 /* Alamofire */; };
 		77AC3B052FBAAC4D00552707 /* SDWebImage in Frameworks */ = {isa = PBXBuildFile; productRef = 77AC3B042FBAAC4D00552707 /* SDWebImage */; };
 		77E55F302FBB3837009F1716 /* FirebaseRemoteConfig in Frameworks */ = {isa = PBXBuildFile; productRef = 77E55F2F2FBB3837009F1716 /* FirebaseRemoteConfig */; };
@@ -30,6 +31,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		776B8F9B2FBB91F200B15807 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		77AC3A582FB8288200552707 /* IMDUMB.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = IMDUMB.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		77AC3A6E2FB8288400552707 /* IMDUMBTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = IMDUMBTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		77AC3A782FB8288400552707 /* IMDUMBUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = IMDUMBUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -39,7 +41,7 @@
 		77AC3A802FB8288400552707 /* Exceptions for "IMDUMB" folder in "IMDUMB" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				Info.plist,
+				Base/Info.plist,
 			);
 			target = 77AC3A572FB8288200552707 /* IMDUMB */;
 		};
@@ -97,6 +99,7 @@
 		77AC3A4F2FB8288200552707 = {
 			isa = PBXGroup;
 			children = (
+				776B8F9B2FBB91F200B15807 /* README.md */,
 				77AC3A5A2FB8288200552707 /* IMDUMB */,
 				77AC3A712FB8288400552707 /* IMDUMBTests */,
 				77AC3A7B2FB8288400552707 /* IMDUMBUITests */,
@@ -250,6 +253,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				776B8F9C2FBB91F200B15807 /* README.md in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -321,6 +325,7 @@
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -352,6 +357,7 @@
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

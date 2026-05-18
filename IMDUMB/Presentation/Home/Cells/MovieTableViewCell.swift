@@ -32,6 +32,7 @@ class MovieTableViewCell: UITableViewCell {
         selectionStyle = .none
         ratedImageView.image = UIImage(systemName: "star.fill")
         ratedImageView.tintColor = .systemOrange
+        contentView.backgroundColor = .backgroundDarkMode
     }
     
     func configure(movie: Movie, shouldShowMovieRatings: Bool) {
