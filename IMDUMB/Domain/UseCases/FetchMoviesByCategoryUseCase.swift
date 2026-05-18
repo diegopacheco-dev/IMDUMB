@@ -16,7 +16,7 @@ final class FetchMoviesByCategoryUseCase {
     }
 
     func execute(genreId: Int) async throws -> [Movie] {
-        try await repository.fetchMovies(genreId: genreId)
+        try await repository.fetchMovies(genreId: genreId)        
     }
     
 }

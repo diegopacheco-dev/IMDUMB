@@ -6,6 +6,7 @@
 //
 
 import Alamofire
+import Foundation
 
 final class APIClient: APIClientProtocol {
 
@@ -22,8 +23,10 @@ final class APIClient: APIClientProtocol {
             .responseDecodable(of: T.self) { response in
                 switch response.result {
                 case .success(let data):
+                    print("✅ \(endpoint.url) → \(data)")
                     continuation.resume(returning: data)
-                case .failure:
+                case .failure(let error):
+                    print("❌ \(endpoint.url) → \(error)")
                     continuation.resume(throwing: NetworkError.serverError)
                 }
             }

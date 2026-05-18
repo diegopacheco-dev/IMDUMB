@@ -27,18 +27,25 @@ final class HomePresenter {
     
     private let fetchGenresUseCase: FetchGenresUseCase
     private let fetchMoviesByCategoryUseCase: FetchMoviesByCategoryUseCase
+    private let router: HomeRouterProtocol
     
     private(set) var genres: [Genre] = []
     private(set) var moviesCache: [Int: [Movie]] = [:]
     private(set) var genreStates: [Int: GenreLoadingState] = [:]
     private(set) var homeState: HomeState = .loading
     
+    var shouldShowMovieRatings: Bool {
+        FirebaseRemoteConfigManager.shared.showMovieRatings
+    }
+    
     init(
         fetchGenresUseCase: FetchGenresUseCase,
-        fetchMoviesByCategoryUseCase: FetchMoviesByCategoryUseCase
+        fetchMoviesByCategoryUseCase: FetchMoviesByCategoryUseCase,
+        router: HomeRouterProtocol
     ) {
         self.fetchGenresUseCase = fetchGenresUseCase
         self.fetchMoviesByCategoryUseCase = fetchMoviesByCategoryUseCase
+        self.router = router
     }
     
     var numberOfGenres: Int {

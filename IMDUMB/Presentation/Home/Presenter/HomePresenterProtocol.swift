@@ -9,7 +9,9 @@ import Foundation
 
 protocol HomePresenterProtocol {
 
+    var view: HomeViewProtocol? { get set }
     var numberOfGenres: Int { get }
+    var shouldShowMovieRatings: Bool { get }
     
     func viewDidLoad()
     func genre(at index: Int) -> Genre

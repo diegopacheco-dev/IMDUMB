@@ -18,11 +18,11 @@ enum Endpoint {
         
         switch self {
         case .genres:
-            return "\(Environment.baseURL)/genre/movie/list"
+            return "/genre/movie/list"
         case .moviesByGenre(_):
-            return "\(Environment.baseURL)/discover/movie"
+            return "/discover/movie"
         case .movieDetail(let movieID):
-            return "\(Environment.baseURL)/movie/\(movieID)"
+            return "/movie/\(movieID)"
         }
         
     }

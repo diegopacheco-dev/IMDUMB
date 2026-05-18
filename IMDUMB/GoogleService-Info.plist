@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>API_KEY</key>
+	<string>AIzaSyAOKOz8clXTRtl3fKu4h7jvGMSbsrXy2t8</string>
+	<key>GCM_SENDER_ID</key>
+	<string>822400744418</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.diegodev.IMDUMB</string>
+	<key>PROJECT_ID</key>
+	<string>imdumb-2b97f</string>
+	<key>STORAGE_BUCKET</key>
+	<string>imdumb-2b97f.firebasestorage.app</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:822400744418:ios:b1e715628f110fb595d7bb</string>
+</dict>
+</plist>
