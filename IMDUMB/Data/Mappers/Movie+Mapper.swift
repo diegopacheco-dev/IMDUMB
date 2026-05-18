@@ -15,7 +15,8 @@ extension MovieDTO {
             title: title,
             posterPath: posterPath ?? "",
             releaseDate: releaseDate,
-            voteAverage: voteAverage
+            voteAverage: voteAverage,
+            description: overview
         )
     }
     

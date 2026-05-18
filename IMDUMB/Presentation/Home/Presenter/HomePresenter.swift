@@ -97,4 +97,8 @@ extension HomePresenter: HomePresenterProtocol {
         genreStates[genreId]
     }
     
+    func goToMovie(_ movie: Movie) {
+        router.navigateToDetail(movie: movie)
+    }
+    
 }

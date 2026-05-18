@@ -7,10 +7,18 @@
 
 import UIKit
 
+protocol GenreCollectionViewCellDelegate: AnyObject {
+
+    func openMovie(_ movie: Movie)
+    
+}
+
 class GenreCollectionViewCell: UICollectionViewCell {
 
     @IBOutlet weak var genreTitleLabel: UILabel!
     @IBOutlet weak var tableView: UITableView!
+    
+    weak var delegate: GenreCollectionViewCellDelegate?
     
     private var movies: [Movie] = []
     private var shouldShowMovieRatings: Bool = true
@@ -67,6 +75,12 @@ extension GenreCollectionViewCell: UITableViewDataSource, UITableViewDelegate {
         }
         cell.configure(movie: movies[indexPath.row], shouldShowMovieRatings: shouldShowMovieRatings)
         return cell
+    }
+    
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        guard indexPath.row < movies.count else { return }
+        let movie = movies[indexPath.row]
+        delegate?.openMovie(movie)
     }
     
 }

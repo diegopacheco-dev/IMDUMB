@@ -18,5 +18,6 @@ protocol HomePresenterProtocol {
     func movies(for genreId: Int) -> [Movie]
     func fetchMovies(at index: Int, genre: Genre) async
     func loadingState(for genreId: Int) -> GenreLoadingState?
+    func goToMovie(_ movie: Movie)
     
 }

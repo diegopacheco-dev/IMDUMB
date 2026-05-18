@@ -73,6 +73,7 @@ extension HomeViewController: UICollectionViewDataSource {
             return UICollectionViewCell()
         }
         let genre = presenter.genre(at: indexPath.row)
+        cell.delegate = self
         cell.configure(
             genre: genre,
             state: presenter.loadingState(for: genre.id),
@@ -148,6 +149,14 @@ extension HomeViewController: HomeViewProtocol {
         DispatchQueue.main.async {
             self.collectionView.reloadData()
         }
+    }
+    
+}
+
+extension HomeViewController: GenreCollectionViewCellDelegate {
+    
+    func openMovie(_ movie: Movie) {
+        presenter.goToMovie(movie)
     }
     
 }

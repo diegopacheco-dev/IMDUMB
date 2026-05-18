@@ -14,5 +14,6 @@ struct Movie {
     let posterPath: String
     let releaseDate: String
     let voteAverage: Double
+    let description: String
     
 }

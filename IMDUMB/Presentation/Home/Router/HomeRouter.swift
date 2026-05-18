@@ -42,20 +42,9 @@ final class HomeRouter: HomeRouterProtocol {
         return viewController
     }
     
-    func navigateToDetail(
-        movie: Movie
-    ) {
-        
-//        let detailViewController =
-//        DetailViewController(
-//            movie: movie
-//        )
-//        
-//        viewController?
-//            .navigationController?
-//            .pushViewController(
-//                detailViewController,
-//                animated: true
-//            )
+    func navigateToDetail(movie: Movie) {
+        let vc = MovieDetailRouter.createModule(movie: movie)
+        viewController?.navigationController?.pushViewController(vc, animated: true)
     }
+    
 }

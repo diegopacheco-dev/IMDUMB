@@ -25,9 +25,10 @@ class MovieTableViewCell: UITableViewCell {
     }
     
     private func setupViews() {
+        posterImageView.tintColor = .lightGray
+        posterImageView.contentMode = .scaleAspectFit
         posterImageView.layer.cornerRadius = 5
         posterImageView.clipsToBounds = true
-        posterImageView.contentMode = .scaleAspectFill
         selectionStyle = .none
         ratedImageView.image = UIImage(systemName: "star.fill")
         ratedImageView.tintColor = .systemOrange
@@ -37,10 +38,13 @@ class MovieTableViewCell: UITableViewCell {
         titleLabel.text = movie.title
         releaseDateLabelView.text = movie.releaseDate
         posterImageView.sd_setImage(
-            with: URL(string: Environment.imageBaseURL + (movie.posterPath)),
-            placeholderImage: UIImage(systemName: "film"),
+            with: URL(string: Environment.imageBaseURL + movie.posterPath),
+            placeholderImage: UIImage(systemName: "film")?.withRenderingMode(.alwaysTemplate),
             options: [.progressiveLoad]
-        )
+        ) { [weak self] _, _, _, _ in
+            self?.posterImageView.contentMode =
+                .scaleAspectFill
+        }
         ratedLabelView.text = String(format: "%.1f", movie.voteAverage)
         ratedImageView.isHidden = !shouldShowMovieRatings
         ratedLabelView.isHidden = !shouldShowMovieRatings
