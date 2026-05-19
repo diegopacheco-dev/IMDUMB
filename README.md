@@ -21,15 +21,18 @@ Aplicación iOS de películas desarrollada con UIKit utilizando arquitectura MVP
 - Listado de categorías de películas
 - Películas por categoría
 - Pantalla de detalle de película
+- Carrusel de imágenes en detalle de película
+- Carrusel horizontal de actores
 - Nested CollectionView + TableView
 - Estados de carga (loading states)
 - Caché de imágenes con SDWebImage
 - Feature flags usando Firebase Remote Config
-- Configuración de ambientes mediante xcconfig
 - Navegación modular usando Routers
 - Caché local en memoria para películas
 - Soporte para Dark Mode
 - Consumo asíncrono utilizando Swift Concurrency
+- Consumo paralelo de imágenes y actores utilizando `async let`
+- Reutilización de películas ya cargadas para evitar requests innecesarios
 
 ---
 
@@ -43,7 +46,35 @@ Aplicación iOS de películas desarrollada con UIKit utilizando arquitectura MVP
 
 <p align="center">
   <img
-      src="screenshots/HomeApp.png"
+    src="screenshots/HomeApp.png"
+    width="240"
+  />
+</p>
+
+<br>
+
+<p align="center">
+  <strong>Dark Mode</strong>
+</p>
+
+<p align="center">
+  <img
+    src="screenshots/HomeAppDarkMode.png"
+    width="240"
+  />
+</p>
+
+---
+
+## Detail Screen
+
+<p align="center">
+  <strong>Light Mode</strong>
+</p>
+
+<p align="center">
+  <img
+      src="screenshots/Detail.png"
       width="280"
   />
 </p>
@@ -56,19 +87,30 @@ Aplicación iOS de películas desarrollada con UIKit utilizando arquitectura MVP
 
 <p align="center">
   <img
-      src="screenshots/HomeAppDarkMode.png"
+      src="screenshots/DetailDarkmode.png"
       width="280"
   />
 </p>
 
 ---
 
-## Detail Screen
+## Carrusel de imágenes
 
 <p align="center">
   <img
-      src="screenshots/Detail.png"
-      width="280"
+    src="screenshots/carruselImagenes.gif"
+    width="300"
+  />
+</p>
+
+---
+
+## Carrusel de actores
+
+<p align="center">
+  <img
+    src="screenshots/carruselActors.gif"
+    width="300"
   />
 </p>
 
@@ -148,6 +190,36 @@ Core
 
 ---
 
+# Concurrencia
+
+La pantalla de detalle realiza consumo paralelo de:
+
+- imágenes de la película
+- actores/reparto
+
+utilizando:
+
+```swift
+async let
+```
+
+para optimizar tiempos de carga y mejorar la experiencia de usuario.
+
+---
+
+# Optimización
+
+La aplicación implementa caché local en memoria para:
+
+- evitar requests repetidos
+- reducir consumo de red
+- mejorar tiempos de carga
+- optimizar experiencia de usuario
+
+Las películas ya obtenidas por categoría se reutilizan sin volver a consumir el endpoint innecesariamente.
+
+---
+
 # Instalación
 
 ## Clonar repositorio
@@ -203,24 +275,8 @@ Endpoints utilizados:
 ```text
 /genre/movie/list
 /discover/movie
-```
-
----
-
-# Configuración de ambientes
-
-El proyecto soporta configuración de ambientes utilizando:
-
-```text
-xcconfig
-Schemes
-```
-
-Ejemplo:
-
-```text
-DEV
-PROD
+/movie/{movie_id}/images
+/movie/{movie_id}/credits
 ```
 
 ---
@@ -298,6 +354,16 @@ Feature flags y configuración remota.
 
 ---
 
+# Mejoras pendientes
+
+- Manejo visual de errores de red
+- Botón de retry para reintentar requests
+- Implementación de botón de recomendación
+- Mejoras adicionales de UI/UX
+- Tests unitarios y de integración
+
+---
+
 # Notas
 
 El proyecto prioriza:
@@ -307,4 +373,4 @@ El proyecto prioriza:
 - escalabilidad
 - legibilidad
 
-Existen mejoras adicionales y refinamientos que podrían continuar desarrollándose en futuras iteraciones.
+Debido al tiempo límite del reto técnico, quedaron algunas mejoras pendientes que podrían seguir desarrollándose en futuras iteraciones.
