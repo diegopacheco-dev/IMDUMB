@@ -13,17 +13,21 @@ protocol MovieDetailViewProtocol: AnyObject {
         _ movie: Movie,
         shouldShowRatings: Bool
     )
+    func reloadData()
 
 }
 
 final class DetailPresenter: MovieDetailPresenterProtocol {
-
+    
     weak var view: MovieDetailViewProtocol?
+    private(set) var images: [MovieImage] = []
 
     private let movie: Movie
+    private let fetchMovieImagesUseCase: FetchMovieImagesUseCase
 
-    init(movie: Movie) {
+    init(movie: Movie, fetchMovieImagesUseCase: FetchMovieImagesUseCase) {
         self.movie = movie
+        self.fetchMovieImagesUseCase = fetchMovieImagesUseCase
     }
 
     func viewDidLoad() {
@@ -31,6 +35,18 @@ final class DetailPresenter: MovieDetailPresenterProtocol {
             movie,
             shouldShowRatings: FirebaseRemoteConfigManager.shared.showMovieRatings
         )
+        loadImages()
+    }
+    
+    private func loadImages() {
+        Task {
+            do {
+                images = try await fetchMovieImagesUseCase.execute(movieId: movie.id)
+                view?.reloadData()
+            } catch {
+                // view?.showError(message: "Error al cargar las imágenes")
+            }
+        }
     }
 
 }

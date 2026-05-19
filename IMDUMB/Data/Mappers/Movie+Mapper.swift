@@ -13,10 +13,13 @@ extension MovieDTO {
         Movie(
             id: id,
             title: title,
-            posterPath: posterPath ?? "",
+            posterURL: posterPath.flatMap { path in
+                URL(string: Environment.imageBaseURL + path)
+            },
             releaseDate: releaseDate,
             voteAverage: voteAverage,
-            description: overview
+            description: overview,
+            voteCount: voteCount
         )
     }
     

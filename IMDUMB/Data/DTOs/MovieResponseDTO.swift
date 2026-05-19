@@ -22,6 +22,7 @@ struct MovieDTO: Decodable {
     let backdropPath: String?
     let releaseDate: String
     let voteAverage: Double
+    let voteCount: Int
     let genres: [Int]
 
     enum CodingKeys: String, CodingKey {
@@ -34,6 +35,7 @@ struct MovieDTO: Decodable {
         case backdropPath = "backdrop_path"
         case releaseDate = "release_date"
         case voteAverage = "vote_average"
+        case voteCount = "vote_count"
     }
     
 }

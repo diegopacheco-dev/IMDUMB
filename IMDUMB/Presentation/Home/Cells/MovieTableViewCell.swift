@@ -39,7 +39,7 @@ class MovieTableViewCell: UITableViewCell {
         titleLabel.text = movie.title
         releaseDateLabelView.text = movie.releaseDate
         posterImageView.sd_setImage(
-            with: URL(string: Environment.imageBaseURL + movie.posterPath),
+            with: movie.posterURL,
             placeholderImage: UIImage(systemName: "film")?.withRenderingMode(.alwaysTemplate),
             options: [.progressiveLoad]
         ) { [weak self] _, _, _, _ in

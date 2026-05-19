@@ -16,7 +16,9 @@ protocol MovieDetailRouterProtocol {
 final class MovieDetailRouter: MovieDetailRouterProtocol {
 
     static func createModule(movie: Movie) -> MovieDetailViewController {
-        let presenter = DetailPresenter(movie: movie)
+        let apiClient = APIClient()
+        let fetchMovieImagesUseCase = FetchMovieImagesUseCase(repository: MovieRepositoryImpl(apiClient: apiClient))
+        let presenter = DetailPresenter(movie: movie, fetchMovieImagesUseCase: fetchMovieImagesUseCase)
         let viewController = MovieDetailViewController(presenter: presenter)
         presenter.view = viewController
         return viewController

@@ -13,6 +13,8 @@ enum Endpoint {
     case genres
     case moviesByGenre(Int)
     case movieDetail(String)
+    case images(Int)
+    case actors(Int)
 
     var path: String {
         
@@ -21,8 +23,12 @@ enum Endpoint {
             return "/genre/movie/list"
         case .moviesByGenre(_):
             return "/discover/movie"
-        case .movieDetail(let movieID):
-            return "/movie/\(movieID)"
+        case .movieDetail(let movieId):
+            return "/movie/\(movieId)"
+        case .images(let movieId):
+            return "/movie/\(movieId)/images"
+        case .actors(let movieId):
+            return "movie/\(movieId)/credits"
         }
         
     }
@@ -42,13 +48,11 @@ enum Endpoint {
     
     var parameters: Parameters? {
         switch self {
-        case .genres:
-            return nil
         case .moviesByGenre(let genreId):
             return [
                 "with_genres": genreId
             ]
-        case .movieDetail(_):
+        default:
             return nil
         }
     }

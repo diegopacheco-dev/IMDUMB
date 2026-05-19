@@ -11,5 +11,7 @@ protocol MovieRepositoryProtocol {
 
     func fetchGenres() async throws -> [Genre]
     func fetchMovies(genreId: Int) async throws -> [Movie]
+    func fetchMovieImages(movieId: Int) async throws ->  [MovieImage]
+    func fetchMovieActors(movieId: Int) async throws ->  [MovieActor]
     
 }
