@@ -87,7 +87,7 @@ Aplicación iOS de películas desarrollada con UIKit utilizando arquitectura MVP
 
 <p align="center">
   <img
-      src="screenshots/DetailDarkmode.png"
+      src="screenshots/detailDarkmode.png"
       width="280"
   />
 </p>
