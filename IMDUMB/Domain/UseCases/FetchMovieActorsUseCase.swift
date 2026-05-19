@@ -7,7 +7,7 @@
 
 import Foundation
 
-final class FetchMovieCreditsUseCase {
+final class FetchMovieActorsUseCase {
     
     private let repository: MovieRepositoryProtocol
     

@@ -9,7 +9,7 @@ import Foundation
 
 struct MovieActorsDTO: Decodable {
     
-    let actors: [MovieActorDTO]
+    let cast: [MovieActorDTO]
     
 }
 

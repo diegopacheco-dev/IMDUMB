@@ -8,45 +8,58 @@
 import Foundation
 
 protocol MovieDetailViewProtocol: AnyObject {
-
+    
     func displayMovie(
         _ movie: Movie,
         shouldShowRatings: Bool
     )
-    func reloadData()
-
+    func reloadImages()
+    func reloadActors()
+    
 }
 
 final class DetailPresenter: MovieDetailPresenterProtocol {
     
     weak var view: MovieDetailViewProtocol?
     private(set) var images: [MovieImage] = []
-
+    private(set) var actors: [MovieActor] = []
+    
     private let movie: Movie
     private let fetchMovieImagesUseCase: FetchMovieImagesUseCase
-
-    init(movie: Movie, fetchMovieImagesUseCase: FetchMovieImagesUseCase) {
+    private let fetchMovieActorsUseCase: FetchMovieActorsUseCase
+    
+    init(
+        movie: Movie,
+        fetchMovieImagesUseCase: FetchMovieImagesUseCase,
+        fetchMovieActorsUseCase: FetchMovieActorsUseCase
+    ) {
         self.movie = movie
         self.fetchMovieImagesUseCase = fetchMovieImagesUseCase
+        self.fetchMovieActorsUseCase = fetchMovieActorsUseCase
     }
-
+    
     func viewDidLoad() {
         view?.displayMovie(
             movie,
             shouldShowRatings: FirebaseRemoteConfigManager.shared.showMovieRatings
         )
-        loadImages()
+        loadData()
     }
     
-    private func loadImages() {
+    private func loadData() {
         Task {
             do {
-                images = try await fetchMovieImagesUseCase.execute(movieId: movie.id)
-                view?.reloadData()
+                async let images = fetchMovieImagesUseCase.execute(movieId: movie.id)
+                async let actors = fetchMovieActorsUseCase.execute(movieId: movie.id)
+                let (movieImages, movieActors) = try await (images, actors)
+                self.images = movieImages
+                self.actors = movieActors
+                view?.reloadImages()
+                view?.reloadActors()
             } catch {
-                // view?.showError(message: "Error al cargar las imágenes")
+                print("error ", error)
             }
         }
     }
-
+    
 }

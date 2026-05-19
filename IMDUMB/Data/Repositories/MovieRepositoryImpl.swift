@@ -45,7 +45,7 @@ final class MovieRepositoryImpl: MovieRepositoryProtocol {
         let dto: MovieActorsDTO = try await apiClient.request(
             endpoint: .actors(movieId)
         )
-        return dto.actors.map { actor in
+        return dto.cast.map { actor in
             MovieActor(
                 id: actor.id,
                 name: actor.name,

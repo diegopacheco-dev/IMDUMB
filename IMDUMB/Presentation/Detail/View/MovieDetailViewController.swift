@@ -11,19 +11,21 @@ import SDWebImage
 protocol MovieDetailPresenterProtocol {
     
     var images: [MovieImage] { get }
+    var actors: [MovieActor] { get }
     func viewDidLoad()
     
 }
 
 class MovieDetailViewController: UIViewController {
     
-    @IBOutlet weak var collectionView: UICollectionView!
+    @IBOutlet weak var imagesCollectionView: UICollectionView!
     @IBOutlet weak var pageControlView: UIPageControl!
     @IBOutlet weak var descriptionLabelView: UILabel!
     @IBOutlet weak var ratingLabelView: UILabel!
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var voteCountLabel: UILabel!
     @IBOutlet weak var ratingContainerView: UIView!
+    @IBOutlet weak var actorsCollectionView: UICollectionView!
     
     private let presenter: MovieDetailPresenterProtocol
     
@@ -48,20 +50,34 @@ class MovieDetailViewController: UIViewController {
         descriptionLabelView.numberOfLines = 0
         ratingContainerView.layer.cornerRadius = 10
         setupCarousel()
+        setupActorsCollection()
     }
     
     private func setupCarousel() {
         let nib = UINib(nibName: String(describing: CarouselImageCell.self), bundle: nil)
-        collectionView.register(nib, forCellWithReuseIdentifier: String(describing: CarouselImageCell.self))
-        collectionView.dataSource = self
-        collectionView.delegate = self
-        collectionView.showsHorizontalScrollIndicator = false
-        collectionView.isPagingEnabled = true
-        collectionView.backgroundColor = UIColor(named: "Surface")
+        imagesCollectionView.register(nib, forCellWithReuseIdentifier: String(describing: CarouselImageCell.self))
+        imagesCollectionView.dataSource = self
+        imagesCollectionView.delegate = self
+        imagesCollectionView.showsHorizontalScrollIndicator = false
+        imagesCollectionView.isPagingEnabled = true
+        imagesCollectionView.backgroundColor = UIColor(named: "Surface")
         let layout = UICollectionViewFlowLayout()
         layout.scrollDirection = .horizontal
         layout.minimumLineSpacing = 0
-        collectionView.collectionViewLayout = layout
+        imagesCollectionView.collectionViewLayout = layout
+    }
+    
+    private func setupActorsCollection() {
+        let nib = UINib(nibName: String(describing: CarouselActorCell.self), bundle: nil)
+        actorsCollectionView.register(nib, forCellWithReuseIdentifier: String(describing: CarouselActorCell.self))
+        actorsCollectionView.dataSource = self
+        actorsCollectionView.delegate = self
+        actorsCollectionView.showsHorizontalScrollIndicator = false
+        let layout = UICollectionViewFlowLayout()
+        layout.scrollDirection = .horizontal
+        layout.minimumLineSpacing = 12
+        layout.sectionInset = UIEdgeInsets(top: 0, left: 16, bottom: 0, right: 16)
+        actorsCollectionView.collectionViewLayout = layout
     }
     
 }
@@ -76,9 +92,13 @@ extension MovieDetailViewController: MovieDetailViewProtocol {
         ratingContainerView.isHidden = !shouldShowRatings
     }
     
-    func reloadData() {
+    func reloadImages() {
         pageControlView.numberOfPages = presenter.images.count
-        collectionView.reloadData()
+        imagesCollectionView.reloadData()
+    }
+    
+    func reloadActors() {
+        actorsCollectionView.reloadData()
     }
     
 }
@@ -87,19 +107,30 @@ extension MovieDetailViewController: MovieDetailViewProtocol {
 extension MovieDetailViewController: UICollectionViewDataSource {
     
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        presenter.images.count
+        collectionView == imagesCollectionView ?  presenter.images.count : presenter.actors.count
     }
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
-        guard indexPath.row < presenter.images.count else {
+        if collectionView == self.imagesCollectionView {
+            guard indexPath.row < presenter.images.count,
+                  let cell = collectionView.dequeueReusableCell(
+                    withReuseIdentifier: String(describing: CarouselImageCell.self),
+                    for: indexPath
+                  ) as? CarouselImageCell else {
+                return UICollectionViewCell()
+            }
+            cell.configure(imageURL: presenter.images[indexPath.item].url)
+            return cell
+        }
+        
+        guard indexPath.row < presenter.actors.count,
+              let cell = collectionView.dequeueReusableCell(
+                withReuseIdentifier: String(describing: CarouselActorCell.self),
+                for: indexPath
+              ) as? CarouselActorCell else {
             return UICollectionViewCell()
         }
-        guard let cell = collectionView.dequeueReusableCell(
-            withReuseIdentifier: String(describing: CarouselImageCell.self),
-            for: indexPath) as? CarouselImageCell else {
-            return UICollectionViewCell()
-        }
-        cell.configure(imageURL: presenter.images[indexPath.item].url)
+        cell.configure(actor: presenter.actors[indexPath.item])
         return cell
     }
     
@@ -113,17 +144,24 @@ extension MovieDetailViewController: UICollectionViewDelegateFlowLayout {
         layout collectionViewLayout: UICollectionViewLayout,
         sizeForItemAt indexPath: IndexPath
     ) -> CGSize {
-        collectionView.frame.size
+        if collectionView == self.imagesCollectionView {
+            return collectionView.frame.size
+        }
+        return CGSize(width: 64, height: actorsCollectionView.frame.height
+        )
     }
     
     func collectionView(
         _ collectionView: UICollectionView,
         layout collectionViewLayout: UICollectionViewLayout,
         minimumLineSpacingForSectionAt section: Int
-    ) -> CGFloat { 0 }
+    ) -> CGFloat {
+        collectionView == self.imagesCollectionView ? 0 : 12
+    }
     
     func scrollViewDidScroll(_ scrollView: UIScrollView) {
-        guard scrollView.frame.width > 0 else { return }
+        guard scrollView == imagesCollectionView,
+              scrollView.frame.width > 0 else { return }
         let pageIndex = Int(scrollView.contentOffset.x / scrollView.frame.width)
         pageControlView.currentPage = pageIndex
     }

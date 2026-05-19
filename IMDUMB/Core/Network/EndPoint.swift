@@ -28,7 +28,7 @@ enum Endpoint {
         case .images(let movieId):
             return "/movie/\(movieId)/images"
         case .actors(let movieId):
-            return "movie/\(movieId)/credits"
+            return "/movie/\(movieId)/credits"
         }
         
     }
